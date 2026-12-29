@@ -1,0 +1,486 @@
+/* ==========================================================================
+   CASE STUDY — long-form project pages (first used on GreenFlow,
+   work-red-room.html). Everything lives inside <section class="cs">.
+   Colours come from css/theme.css (--brand-light / --brand-dark / --brand-accent).
+   Fonts are the ones the template already loads:
+     display  "Sofia Sans Extra Condensed" (big uppercase titles)
+     labels   "Martian Mono"
+     body     "Hanken Grotesk"
+   ========================================================================== */
+.cs {
+  --cs-pad: clamp(16px, 2.2vw, 32px);
+  --cs-line: rgba(254, 252, 250, .16);
+  --cs-dim: rgba(254, 252, 250, .62);
+  background: var(--brand-dark);
+  color: var(--brand-light);
+  font-family: "Hanken Grotesk", "Hanken Grotesk Placeholder", sans-serif;
+  font-size: 17px; line-height: 1.6;
+  position: relative; z-index: 1;
+}
+.cs *, .cs *::before, .cs *::after { box-sizing: border-box; }
+.cs p { margin: 0; }
+.cs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* --- shared pieces ------------------------------------------------------ */
+.cs-block { padding: clamp(72px, 9vw, 140px) var(--cs-pad); border-top: 1px solid var(--cs-line); }
+.cs-label {
+  font-family: "Martian Mono", monospace; font-size: 12px; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--cs-dim);
+}
+.cs-label b { color: var(--brand-accent); font-weight: 400; }
+.cs-h {
+  font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800;
+  text-transform: uppercase; line-height: .86; letter-spacing: -.01em;
+  font-size: clamp(56px, 9vw, 148px); margin: 0;
+}
+.cs-h em { font-style: normal; color: var(--brand-accent); }
+.cs-head { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
+.cs-lead { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.45; max-width: 46ch; }
+.cs-body { color: var(--cs-dim); max-width: 62ch; }
+.cs-body strong { color: var(--brand-light); font-weight: 600; }
+
+/* --- 1. overview: statement + facts ------------------------------------- */
+.cs-intro { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+.cs-intro .cs-lead { font-size: clamp(26px, 3vw, 44px); line-height: 1.18; max-width: 26ch; letter-spacing: -.01em; }
+.cs-intro .cs-body { margin-top: 28px; }
+.cs-facts { margin-top: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--cs-line); }
+.cs-facts > div { padding: 20px 20px 0 0; }
+.cs-facts > div + div { padding-left: 20px; border-left: 1px solid var(--cs-line); }
+.cs-facts dt { margin: 0 0 10px; }
+.cs-facts dd { margin: 0; font-size: 16px; line-height: 1.45; }
+
+/* --- 2. competition: numbers + trophy/certificate ------------------------ */
+.cs-numbers { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--cs-line); border-bottom: 1px solid var(--cs-line); }
+.cs-numbers > div { padding: 28px 20px 24px 0; }
+.cs-numbers > div + div { padding-left: 20px; border-left: 1px solid var(--cs-line); }
+.cs-num {
+  font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800; line-height: .9;
+  font-size: clamp(64px, 8vw, 132px); display: block; font-variant-numeric: tabular-nums;
+}
+.cs-num small { font-size: .42em; margin-left: .06em; }
+.cs-comp { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 3vw, 48px); margin-top: clamp(40px, 5vw, 72px); align-items: start; }
+.cs-comp .cs-body { margin-top: 18px; }
+.cs-proof { display: grid; grid-template-columns: 5fr 7fr; gap: 12px; align-items: end; }
+.cs-proof figure { margin: 0; overflow: hidden; }
+.cs-proof figure:first-child { aspect-ratio: 4 / 5; }
+.cs-proof figure:last-child { aspect-ratio: 10 / 7; background: #fff; }
+.cs-proof figure:last-child img { object-fit: contain; }
+.cs figcaption { margin-top: 10px; }
+
+/* --- 3. product: what GreenFlow is + 5 features ------------------------- */
+.cs-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(40px, 5vw, 64px); }
+.cs-feature {
+  border: 1px solid var(--cs-line); padding: 28px 24px 30px; min-height: 260px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  transition: background .5s cubic-bezier(.12,.23,.27,1), border-color .5s;
+}
+.cs-feature:hover { background: var(--brand-accent); border-color: var(--brand-accent); }
+.cs-feature:hover .cs-label, .cs-feature:hover p { color: var(--brand-light); }
+.cs-feature h3 {
+  font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(34px, 3vw, 46px); line-height: .9; margin: 14px 0 0;
+}
+.cs-feature p { color: var(--cs-dim); font-size: 16px; line-height: 1.5; transition: color .5s; }
+.cs-feature--wide { grid-column: span 2; }
+.cs-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+.cs-stack span {
+  font-family: "Martian Mono", monospace; font-size: 11px; letter-spacing: .05em; text-transform: uppercase;
+  border: 1px solid var(--cs-line); border-radius: 999px; padding: 6px 12px; color: var(--cs-dim);
+}
+
+/* --- 4. results: orange panel with big numbers -------------------------- */
+.cs-results { background: var(--brand-accent); color: var(--brand-light); border-top: 0; }
+.cs-results .cs-label { color: rgba(254,252,250,.78); }
+.cs-results .cs-head { margin-bottom: clamp(32px, 4vw, 56px); }
+.cs-results .cs-body { color: rgba(254,252,250,.86); }
+.cs-stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(254,252,250,.35); }
+.cs-stat { padding: 28px 20px 36px 0; border-bottom: 1px solid rgba(254,252,250,.35); }
+.cs-stat:not(:nth-child(3n+1)) { padding-left: 20px; border-left: 1px solid rgba(254,252,250,.35); }
+.cs-stat .cs-num { font-size: clamp(72px, 9vw, 150px); }
+.cs-stat p { margin-top: 12px; font-size: 16px; line-height: 1.45; max-width: 30ch; }
+.cs-note { margin-top: 28px; font-family: "Martian Mono", monospace; font-size: 12px; line-height: 1.6; color: rgba(254,252,250,.8); max-width: 80ch; }
+
+/* --- 5. demo video ------------------------------------------------------- */
+.cs-video { position: relative; aspect-ratio: 16 / 9; background: #111; border: 1px solid var(--cs-line); overflow: hidden; }
+.cs-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cs-video-foot { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+.cs-link {
+  font-family: "Martian Mono", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--brand-light); text-decoration: none; border-bottom: 1px solid var(--brand-accent); padding-bottom: 2px;
+}
+.cs-link:hover { color: var(--brand-accent); }
+
+/* --- 6. gallery ---------------------------------------------------------- */
+.cs-gallery { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(120px, 14vw, 220px); gap: 12px; }
+.cs-gallery figure { margin: 0; overflow: hidden; position: relative; }
+.cs-gallery figure img { transition: transform 1.2s cubic-bezier(.12,.23,.27,1); }
+.cs-gallery figure:hover img { transform: scale(1.05); }
+.cs-gallery figcaption {
+  position: absolute; left: 12px; bottom: 12px; margin: 0; padding: 6px 10px;
+  background: rgba(1,0,2,.72); color: var(--brand-light);
+}
+.cs-g1 { grid-column: 1 / span 4; grid-row: 1 / span 3; }   /* tall photo  */
+.cs-g2 { grid-column: 5 / span 8; grid-row: 1 / span 2; }   /* wide photo  */
+.cs-g3 { grid-column: 5 / span 4; grid-row: 3; }
+.cs-g4 { grid-column: 9 / span 4; grid-row: 3; }
+
+/* product: booth photo beside the description */
+.cs-product { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 3vw, 48px); align-items: end; }
+.cs-product figure { margin: 0; aspect-ratio: 3 / 4; overflow: hidden; }
+.cs-product .cs-body + .cs-body { margin-top: 18px; }
+
+/* --- 7. vision ----------------------------------------------------------- */
+.cs-vision blockquote {
+  margin: 0; font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(44px, 6.4vw, 104px); line-height: .92; max-width: 16ch;
+}
+.cs-vision blockquote em { font-style: normal; color: var(--brand-accent); }
+
+/* --- tablet -------------------------------------------------------------- */
+@media (max-width: 1199px) {
+  .cs-facts, .cs-numbers { grid-template-columns: repeat(2, 1fr); }
+  .cs-facts > div:nth-child(3), .cs-numbers > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .cs-numbers > div:nth-child(n+3) { border-top: 1px solid var(--cs-line); }
+  .cs-facts > div:nth-child(n+3) { padding-top: 24px; }
+  .cs-comp { grid-template-columns: 1fr; }
+  .cs-features { grid-template-columns: repeat(2, 1fr); }
+  .cs-feature--wide { grid-column: span 2; }
+  .cs-stats { grid-template-columns: repeat(2, 1fr); }
+  .cs-product { grid-template-columns: 1fr 1fr; }
+  .cs-stat:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  .cs-stat:nth-child(2n) { padding-left: 20px; border-left: 1px solid rgba(254,252,250,.35); }
+}
+/* --- phone --------------------------------------------------------------- */
+@media (max-width: 809px) {
+  .cs { font-size: 16px; }
+  .cs-head, .cs-intro { grid-template-columns: 1fr; gap: 16px; }
+  .cs-facts { grid-template-columns: 1fr; }
+  .cs-facts > div, .cs-facts > div + div { padding: 18px 0; border-left: 0; border-bottom: 1px solid var(--cs-line); }
+  .cs-features { grid-template-columns: 1fr; }
+  .cs-feature--wide { grid-column: auto; }
+  .cs-feature { min-height: 0; }
+  .cs-stats { grid-template-columns: 1fr; }
+  .cs-stat:nth-child(n) { padding-left: 0; border-left: 0; }
+  .cs-proof { grid-template-columns: 1fr; }
+  .cs-gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; }
+  .cs-g1 { grid-column: 1 / -1; grid-row: span 3; }
+  .cs-g2 { grid-column: 1 / -1; grid-row: span 2; }
+  .cs-g3, .cs-g4 { grid-column: span 1; grid-row: span 1; }
+  .cs-product { grid-template-columns: 1fr; }
+}
+
+/* reveal on scroll (js/case-study.js adds/removes .cs-hide) */
+.cs-hide { opacity: 0; transform: translateY(28px); }
+.cs-block > *, .cs-feature, .cs-stat, .cs-gallery figure {
+  transition: opacity .8s cubic-bezier(.12,.23,.27,1), transform .8s cubic-bezier(.12,.23,.27,1),
+              background .5s cubic-bezier(.12,.23,.27,1), border-color .5s;
+}
+
+/* product text beside the photo: starts at the photo's top and slides down with the
+   page until it reaches the photo's bottom (sticky). Phones: normal flow. */
+.cs-product { align-items: stretch; }
+.cs-sticky-col { position: relative; }
+.cs-sticky { position: sticky; top: 120px; }
+.cs-product .cs-sticky .cs-body { margin-top: 18px; }
+@media (max-width: 809px) { .cs-sticky { position: static; } }
+
+/* ======================================================================
+   Extra pieces first used on MINUTE (work-neutral-ground.html)
+   ====================================================================== */
+/* problem statement band */
+.cs-problem { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+.cs-problem blockquote { margin: 0; font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800;
+  text-transform: uppercase; font-size: clamp(40px, 5vw, 80px); line-height: .92; }
+.cs-problem blockquote em { font-style: normal; color: var(--brand-accent); }
+
+/* meeting lifecycle: 3 phases in a row, joined by a line */
+.cs-phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(40px, 5vw, 64px); counter-reset: phase; }
+.cs-phase { position: relative; border-top: 2px solid var(--brand-light); padding: 28px 24px 0 0; }
+.cs-phase::before { content: ""; position: absolute; top: -7px; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--brand-accent); }
+.cs-phase h3 { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(44px, 4.4vw, 72px); line-height: .88; margin: 12px 0 20px; }
+.cs-phase ul { margin: 0; padding: 0; list-style: none; }
+.cs-phase li { padding: 12px 0; border-top: 1px solid var(--cs-line); color: var(--cs-dim); font-size: 16px; line-height: 1.45; }
+.cs-phase li:first-child { border-top: 0; }
+
+/* product screenshot in a browser frame, with buttons */
+.cs-browser { border: 1px solid var(--cs-line); background: #0d0d10; border-radius: 10px; overflow: hidden; margin-top: clamp(40px, 5vw, 64px); }
+.cs-browser-bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--cs-line); }
+.cs-browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(254,252,250,.22); display: block; }
+.cs-browser-bar span { margin-left: 12px; font-family: "Martian Mono", monospace; font-size: 11px; color: var(--cs-dim); }
+.cs-browser a { display: block; }
+.cs-browser img { height: auto; transition: transform 1.2s cubic-bezier(.12,.23,.27,1); }
+.cs-browser a:hover img { transform: scale(1.02); }
+.cs-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.cs-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: 1px solid var(--brand-light);
+  font-family: "Martian Mono", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--brand-light); text-decoration: none; transition: background .3s, color .3s, border-color .3s; }
+.cs-btn:hover { background: var(--brand-light); color: var(--brand-dark); }
+.cs-btn--accent { background: var(--brand-accent); border-color: var(--brand-accent); }
+.cs-btn--accent:hover { background: var(--brand-light); border-color: var(--brand-light); color: var(--brand-dark); }
+
+/* technology: two columns, chips grouped */
+.cs-tech { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.cs-tech > div { border: 1px solid var(--cs-line); padding: 28px 24px; }
+.cs-tech h3 { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(32px, 2.8vw, 44px); line-height: .9; margin: 12px 0 0; }
+.cs-tech .cs-stack span { color: var(--brand-light); }
+
+/* gallery layout B: wide photo + two stacked */
+.cs-gallery--b .cs-g1 { grid-column: 1 / span 8; grid-row: 1 / span 3; }
+.cs-gallery--b .cs-g2 { grid-column: 9 / span 4; grid-row: 1 / span 2; }
+.cs-gallery--b .cs-g3 { grid-column: 9 / span 4; grid-row: 3; }
+
+@media (max-width: 1199px) {
+  .cs-phases { grid-template-columns: 1fr; gap: 40px; }
+  .cs-tech { grid-template-columns: 1fr; }
+}
+@media (max-width: 809px) {
+  .cs-problem { grid-template-columns: 1fr; gap: 16px; }
+  .cs-gallery--b .cs-g1, .cs-gallery--b .cs-g2 { grid-column: 1 / -1; grid-row: span 2; }
+  .cs-gallery--b .cs-g3 { grid-column: 1 / -1; grid-row: span 2; }
+}
+/* ranges such as 56–113 are longer, so they use a smaller size */
+.cs-stat .cs-num.cs-num--range { font-size: clamp(52px, 6.2vw, 104px); white-space: nowrap; }
+
+/* =========================================================================
+   PROJECT ACCENT SYSTEM
+   Each project page sets its own colour in <head>:
+     <style id="project-accent">:root{--brand-accent:#17A05A}</style>
+   Everything below (and above) that uses --brand-accent follows it.
+   ========================================================================= */
+
+/* --- hero: only the full project name, centred ----------------------- */
+.proj-hero [data-framer-name="Bottom"] { justify-content: center !important; }
+.proj-hero [data-framer-name="Title Wrap"] {
+  flex: 1 1 100% !important; width: 100% !important;
+  display: flex !important; flex-direction: column; align-items: center; text-align: center;
+}
+.proj-hero [data-framer-name="Title"] { width: 100% !important; }
+.proj-hero h2 { text-align: center; }
+.proj-hero__sub {
+  margin: 18px auto 0; max-width: 40ch; text-align: center;
+  font-family: "Martian Mono", monospace; font-size: clamp(11px, 1vw, 14px); line-height: 1.6;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--brand-light);
+}
+.proj-hero__sub::before { content: ""; display: block; width: 48px; height: 3px; margin: 0 auto 16px; background: var(--brand-accent); }
+
+/* --- slow-moving colour glow behind some sections --------------------- */
+.cs-block { position: relative; }
+.cs-glow { isolation: isolate; overflow: clip; }
+.cs-glow::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 70vw; height: 70vw; max-width: 1100px; max-height: 1100px; border-radius: 50%;
+  top: -20%; left: -15%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--brand-accent) 34%, transparent), transparent);
+  filter: blur(30px); opacity: .7;
+  animation: cs-drift 22s ease-in-out infinite alternate;
+}
+.cs-glow--alt::before { left: auto; right: -20%; top: auto; bottom: -25%; animation-duration: 26s; animation-direction: alternate-reverse; }
+/* fine dot grid that slowly slides, masked so it fades at the edges */
+.cs-glow::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--brand-accent) 55%, transparent) 1px, transparent 1.4px);
+  background-size: 28px 28px; opacity: .35;
+  -webkit-mask-image: radial-gradient(ellipse at 30% 40%, #000 0%, transparent 65%);
+          mask-image: radial-gradient(ellipse at 30% 40%, #000 0%, transparent 65%);
+  animation: cs-grid 40s linear infinite;
+}
+.cs-glow--alt::after {
+  -webkit-mask-image: radial-gradient(ellipse at 75% 65%, #000 0%, transparent 65%);
+          mask-image: radial-gradient(ellipse at 75% 65%, #000 0%, transparent 65%);
+}
+@keyframes cs-drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(18vw, 8vw) scale(1.15); }
+  100% { transform: translate(6vw, 18vw) scale(.95); }
+}
+@keyframes cs-grid { to { background-position: 280px 140px; } }
+
+/* results panel: a soft moving sheen on the accent colour */
+.cs-results { background-image: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.10) 40%, transparent 60%), linear-gradient(160deg, var(--brand-accent), color-mix(in srgb, var(--brand-accent) 70%, #010002));
+  background-size: 250% 100%, 100% 100%; animation: cs-sheen 12s ease-in-out infinite alternate; }
+@keyframes cs-sheen { from { background-position: 100% 0, 0 0; } to { background-position: 0% 0, 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-glow::before, .cs-glow::after, .cs-results { animation: none; }
+}
+
+/* --- tag chips in the project colour ---------------------------------- */
+.cs-stack span, .cs-tech .cs-stack span {
+  color: var(--brand-light);
+  border-color: color-mix(in srgb, var(--brand-accent) 70%, transparent);
+  background: color-mix(in srgb, var(--brand-accent) 18%, transparent);
+  transition: background .3s, border-color .3s;
+}
+.cs-stack span:hover { background: var(--brand-accent); border-color: var(--brand-accent); }
+
+/* --- live demo / GitHub: bigger, louder -------------------------------- */
+.cs-actions { gap: 16px; margin-top: 32px; }
+.cs-btn {
+  padding: 22px 34px; font-size: 14px; letter-spacing: .08em; border-radius: 999px;
+  border-color: var(--brand-accent); color: var(--brand-light);
+  background: color-mix(in srgb, var(--brand-accent) 14%, transparent);
+  transition: background .3s, color .3s, border-color .3s, transform .3s, box-shadow .3s;
+}
+.cs-btn--accent {
+  background: var(--brand-accent); border-color: var(--brand-accent);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-accent) 60%, transparent), 0 10px 40px -8px color-mix(in srgb, var(--brand-accent) 80%, transparent);
+  animation: cs-pulse 2.6s ease-out infinite;
+}
+.cs-btn:hover, .cs-btn--accent:hover {
+  background: var(--brand-light); border-color: var(--brand-light); color: var(--brand-dark);
+  transform: translateY(-3px);
+}
+.cs-btn svg { width: 18px; height: 18px; flex: none; }
+@keyframes cs-pulse {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-accent) 55%, transparent), 0 10px 40px -8px color-mix(in srgb, var(--brand-accent) 80%, transparent); }
+  70%  { box-shadow: 0 0 0 16px transparent, 0 10px 40px -8px color-mix(in srgb, var(--brand-accent) 80%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent, 0 10px 40px -8px color-mix(in srgb, var(--brand-accent) 80%, transparent); }
+}
+@media (max-width: 809px) { .cs-btn { width: 100%; justify-content: center; padding: 20px 24px; } }
+
+/* --- vision: centred, balanced lines ----------------------------------- */
+.cs-vision { text-align: center; }
+.cs-vision .cs-label { justify-content: center; }
+.cs-vision blockquote { max-width: 20ch; margin: 0 auto; text-wrap: balance; }
+.cs-vision .cs-body { margin-left: auto; margin-right: auto; text-wrap: balance; }
+
+/* --- team credits ------------------------------------------------------ */
+.cs-team-grid {
+  list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+}
+.cs-member {
+  border: 1px solid var(--cs-line); padding: 28px 24px 30px; text-align: center;
+  background: rgba(1,0,2,.45); transition: border-color .4s, transform .4s;
+}
+.cs-member:hover { border-color: var(--brand-accent); transform: translateY(-4px); }
+.cs-avatar {
+  display: block; width: 120px; height: 120px; margin: 0 auto 22px; border-radius: 50%; object-fit: cover;
+  background: color-mix(in srgb, var(--brand-accent) 35%, #FEFCFA);
+  box-shadow: 0 0 0 3px var(--brand-dark), 0 0 0 5px var(--brand-accent);
+}
+.cs-avatar--todo {
+  display: flex; align-items: center; justify-content: center;
+  background: transparent; border: 2px dashed color-mix(in srgb, var(--brand-accent) 70%, transparent); box-shadow: none;
+  font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800; font-size: 48px; color: var(--brand-accent);
+}
+.cs-member h3 {
+  font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 800; text-transform: uppercase;
+  font-size: clamp(28px, 2.4vw, 38px); line-height: .95; margin: 0;
+}
+.cs-member-role { margin: 12px 0 10px; color: var(--cs-dim); font-size: 15px; line-height: 1.45; }
+.cs-member .cs-label { color: var(--brand-accent); }
+.cs-member--todo h3, .cs-member--todo .cs-member-role { opacity: .45; }
+@media (max-width: 1199px) { .cs-team-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 809px)  { .cs-team-grid { grid-template-columns: 1fr; } }
+/* avatar must stay a circle even though page images default to 100% size */
+.cs-member img.cs-avatar { width: 120px !important; height: 120px !important; aspect-ratio: 1; object-fit: cover; object-position: center top; }
+.cs-team { text-align: center; }
+.cs-team .cs-label { justify-content: center; }
+.cs-team .cs-h { margin-left: auto; margin-right: auto; }
+.proj-hero__sub { max-width: 52ch; text-wrap: balance; }
+
+/* --- extras used by the A.I.M.I.N.G page ---------------------------------- */
+.cs-gallery--pair { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto; gap: 12px; }
+.cs-gallery--pair figure { aspect-ratio: 1280 / 612; }
+.cs-figure { margin: clamp(40px, 5vw, 64px) 0 0; border: 1px solid var(--cs-line); border-radius: 12px; overflow: hidden; background: #fff; }
+.cs-figure img { display: block; width: 100%; height: auto; }
+.cs-figure figcaption { padding: 12px 16px; background: var(--brand-dark); color: var(--cs-dim); }
+.cs-figure--light { border-color: rgba(1,0,2,.25); }
+.cs-video video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; }
+.cs-tech { grid-template-columns: 1fr 1fr; }
+.cs-sdgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.cs-sdgs article { border: 1px solid var(--cs-line); padding: 28px 24px 30px; display: flex; flex-direction: column; gap: 14px; transition: border-color .4s, transform .4s; }
+.cs-sdgs article:hover { border-color: var(--brand-accent); transform: translateY(-4px); }
+.cs-sdg-no { font-family: "Sofia Sans Extra Condensed", sans-serif; font-weight: 900; font-size: clamp(80px, 8vw, 140px); line-height: .8; color: var(--brand-accent); }
+@media (max-width: 809px) {
+  .cs-gallery--pair, .cs-sdgs { grid-template-columns: 1fr; }
+}
+/* gold accent: dark text reads better on it */
+.cs--dark-on-accent .cs-results, .cs--dark-on-accent .cs-results .cs-num { color: #010002; }
+.cs--dark-on-accent .cs-results .cs-label, .cs--dark-on-accent .cs-results .cs-body, .cs--dark-on-accent .cs-results .cs-note { color: rgba(1,0,2,.75); }
+.cs--dark-on-accent .cs-results .cs-stats, .cs--dark-on-accent .cs-results .cs-stat { border-color: rgba(1,0,2,.25) !important; }
+.cs--dark-on-accent .cs-btn--accent { color: #010002; }
+.cs--dark-on-accent .cs-feature:hover, .cs--dark-on-accent .cs-stack span:hover { color: #010002; }
+@media (max-width: 809.98px) { .cs-tech { grid-template-columns: 1fr; } }
+/* A.I.M.I.N.G gallery: video frames are all landscape, so show them as an even 2 x 2 grid (no tall crop) */
+.cs-gallery--even .cs-g1 { grid-column: 1 / span 6; grid-row: 1 / span 2; }
+.cs-gallery--even .cs-g2 { grid-column: 7 / span 6; grid-row: 1 / span 2; }
+.cs-gallery--even .cs-g3 { grid-column: 1 / span 6; grid-row: 3 / span 2; }
+.cs-gallery--even .cs-g4 { grid-column: 7 / span 6; grid-row: 3 / span 2; }
+@media (max-width: 809.98px) {
+  .cs-gallery--even { grid-template-columns: 1fr; grid-auto-rows: auto; }
+  .cs-gallery--even figure { grid-column: 1 / -1 !important; grid-row: auto !important; aspect-ratio: 16 / 9; }
+}
+
+/* BOXUP extras: poster pair, app UI pair, dark figure caption */
+.cs-posters { display: grid; grid-template-columns: 5fr 7fr; gap: 12px; align-items: center; margin-top: clamp(40px, 5vw, 64px); }
+.cs-posters figure { margin: 0; overflow: hidden; border-radius: 12px; background: #fff; }
+.cs-posters img { display: block; width: 100%; height: auto; }
+.cs-gallery--ui figure { aspect-ratio: 16 / 9; }
+.cs-gallery--ui img { object-fit: cover; }
+.cs-figure--dark { border-color: var(--cs-line); }
+.cs-figure--dark img { aspect-ratio: 16 / 7; object-fit: cover; object-position: center 30%; }
+@media (max-width: 809.98px) { .cs-posters { grid-template-columns: 1fr; } }
+
+/* Number rows with exactly 3 items (BOXUP survey): spread evenly across the full width, same height */
+.cs-numbers:has(> div:last-child:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 1199px) {
+  .cs-numbers:has(> div:last-child:nth-child(3)) { grid-template-columns: repeat(3, 1fr); }
+  .cs-numbers:has(> div:last-child:nth-child(3)) > div:nth-child(3) { padding-left: 20px; border-left: 1px solid var(--cs-line); }
+  .cs-numbers:has(> div:last-child:nth-child(3)) > div:nth-child(n+3) { border-top: 0; }
+}
+@media (max-width: 809.98px) {
+  .cs-numbers:has(> div:last-child:nth-child(3)) { grid-template-columns: 1fr; }
+  .cs-numbers:has(> div:last-child:nth-child(3)) > div:nth-child(n) { padding-left: 0; border-left: 0; }
+  .cs-numbers:has(> div:last-child:nth-child(3)) > div:nth-child(n+2) { border-top: 1px solid var(--cs-line); }
+}
+
+/* SAVINA extras: 6-card step grid, even two-image row, 5-member team row */
+.cs-sdgs--six { grid-template-columns: repeat(3, 1fr); }
+.cs-sdgs--six .cs-sdg-no { font-size: clamp(44px, 4vw, 64px); }
+@media (max-width: 1199px) { .cs-sdgs--six { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 809.98px) { .cs-sdgs--six { grid-template-columns: 1fr; } }
+.cs-posters--even { grid-template-columns: 1fr 1fr; }
+.cs-posters--even img { aspect-ratio: 3 / 2; object-fit: cover; }
+@media (max-width: 809.98px) { .cs-posters--even { grid-template-columns: 1fr; } }
+@media (min-width: 1200px) { .cs-team-grid:has(> li:nth-child(5)) { grid-template-columns: repeat(5, 1fr); } }
+
+/* big numbers: room for descenders (the p in "Top") before the label */
+.cs-num { line-height: 1; }
+.cs-stat p, .cs-numbers .cs-label, .cs-numbers > div > p { margin-top: 16px; }
+.cs-numbers .cs-num + *, .cs-stat .cs-num + * { margin-top: 16px; }
+
+/* highlighted fact cards (Role / Year / Team / Recognition) */
+.cs-facts { gap: 14px; border-top: 0; }
+.cs-facts > div, .cs-facts > div + div {
+  position: relative; padding: 22px 22px 24px; border: 1px solid color-mix(in srgb, var(--brand-accent) 38%, transparent);
+  border-top: 3px solid var(--brand-accent); border-radius: 6px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand-accent) 20%, transparent), color-mix(in srgb, var(--brand-accent) 6%, transparent));
+}
+.cs-facts dt { color: color-mix(in srgb, var(--brand-accent) 55%, #fff); opacity: 1; margin-bottom: 12px; }
+.cs-facts dd { font-size: 19px; line-height: 1.4; font-weight: 500; }
+.cs-facts > div:last-child {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--brand-accent) 55%, transparent), color-mix(in srgb, var(--brand-accent) 22%, transparent));
+  border-color: var(--brand-accent);
+}
+.cs-facts > div:last-child dt { color: #fff; }
+.cs-facts > div:last-child dd { font-weight: 600; }
+@media (max-width: 1199px) { .cs-facts > div:nth-child(3), .cs-facts > div:nth-child(n+3) { padding: 22px 22px 24px; border-left: 1px solid color-mix(in srgb, var(--brand-accent) 38%, transparent); } }
+@media (max-width: 809px) { .cs-facts > div, .cs-facts > div + div { padding: 18px 18px 20px; border-bottom: 1px solid color-mix(in srgb, var(--brand-accent) 38%, transparent); } .cs-facts dd { font-size: 17px; } }
+.cs--dark-on-accent .cs-facts > div:last-child dt { color: #fff; }
+
+/* certificate figure under the fact cards */
+.cs-cert { margin: clamp(32px,4vw,56px) 0 0; max-width: 640px; }
+.cs-cert a { display: block; border-radius: 12px; overflow: hidden; background: #fff; }
+.cs-cert img { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.cs-cert a:hover img { transform: scale(1.03); }
+.cs-cert figcaption { margin-top: 12px; }
+
+/* section labels like "[ The team ]" were removed: headings now start at the left edge */
+.cs-head, .cs-intro { grid-template-columns: 1fr; }
+.cs-intro .cs-lead { max-width: 30ch; }
+
+/* Phieu Linh group photo: keep the faces in frame when a slot is wider than the photo (banner may crop at the top) */
+img[src*="work/phieu-linh.jpg"] { object-position: 50% 68%; }

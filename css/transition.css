@@ -1,0 +1,109 @@
+/* Page transition, same as the original site: the new page is revealed over the old one by a soft diagonal wipe
+   that sweeps from the bottom-left corner to the top-right. Uses cross-document View Transitions (Chrome / Edge 126+).
+   Opening intro (home, first visit of the session) is below. */
+@property --vt { syntax: "<percentage>"; inherits: false; initial-value: -45%; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 0s; }
+  ::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+    -webkit-mask-image: linear-gradient(to top right, #000 var(--vt), transparent calc(var(--vt) + 45%));
+            mask-image: linear-gradient(to top right, #000 var(--vt), transparent calc(var(--vt) + 45%));
+    animation: vtWipe .8s cubic-bezier(.5,0,.2,1) both;
+  }
+}
+@keyframes vtWipe { from { --vt: -45%; } to { --vt: 100%; } }
+
+.pt { display: none !important; }
+/* opening intro (home, first visit of the session): ONE continuous gesture, driven by a single GPU transform.
+   A black sheet with a tiny glowing hole (the "dot") swells, breathes once, then opens like an iris with a very soft,
+   orange-rimmed edge. The live fluid hero sits underneath the whole time; the name starts rising when the hole is still
+   small and the menu fades in on the same beat. */
+.intro { position: fixed; inset: 0; z-index: 99999; overflow: hidden; display: none; pointer-events: none; }
+html.pt-intro .intro { display: block; pointer-events: auto; }
+html.pt-intro, html.pt-intro body { overflow: hidden; }
+.intro-ring { position: absolute; left: 50%; top: 50%; width: 140vmax; height: 140vmax; margin: -70vmax 0 0 -70vmax; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(1,0,2,0) 0, rgba(1,0,2,0) .35%, rgba(255,150,60,.95) .75%, rgba(210,56,0,.75) 1.1%, rgba(1,0,2,.92) 1.9%, #010002 2.9%, #010002 100%);
+  will-change: transform; transform: scale(1); }
+html.pt-intro .intro-ring { animation: introIris 2.3s both; }
+@keyframes introIris {
+  0%   { transform: scale(.6);  animation-timing-function: cubic-bezier(.33,0,.2,1); }
+  14%  { transform: scale(1.7); animation-timing-function: cubic-bezier(.62,0,.12,1); }
+  100% { transform: scale(150); }
+}
+/* the hero's own entrance, pulled forward to overlap the opening (letters are covered until the hole reaches them) */
+html.pt-intro .hx-l > span { animation-delay: calc(.85s + var(--i) * .05s) !important; }
+html.pt-intro .hx-top span, html.pt-intro .hx-bot p { animation-delay: 1.35s !important; }
+html.pt-intro .hx-in { animation-delay: 1.5s !important; }
+html.pt-nav-hold .framer-12v22xx-container { opacity: 0 !important; }
+.framer-12v22xx-container { transition: opacity 1s cubic-bezier(.22,1,.36,1); }
+@media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }
+
+/* Menu bar stays put during page changes: own layer, no animation, and no "drop-in" when arriving from another page */
+.framer-12v22xx-container { view-transition-name: site-nav; }
+::view-transition-group(site-nav), ::view-transition-old(site-nav), ::view-transition-new(site-nav) { animation: none !important; mix-blend-mode: normal; }
+::view-transition-old(site-nav) { display: none; }
+/* no drop-in on any page, any load: the menu bar is simply there (home intro below still fades it in once) */
+.framer-12v22xx-container { opacity: 1 !important; transform: translateX(-50%) !important; }
+
+/* Same page width on every page and during the transition: the scrollbar space is always reserved,
+   so nothing shifts sideways when the transition ends or the scrollbar appears. */
+html { scrollbar-gutter: stable; }
+
+/* Letter-by-letter text (About) is hidden until its letters exist, so plain text never flashes first */
+[data-lit]:not(.lit-ready) { opacity: 0; animation: ptShow .01s 1.6s forwards; }
+@keyframes ptShow { to { opacity: 1; } }
+
+/* Home reached through a page change: the hero is already in its final state under the wipe
+   (no letters rising half-cut while the page is being revealed). First-visit intro keeps the full entrance. */
+html.vt-arrive:not(.pt-intro):not(.pt-intro-out) .hx-l > span:not(.hx-live) { animation: none; transform: none; }
+html.vt-arrive:not(.pt-intro):not(.pt-intro-out) .hx-top span,
+html.vt-arrive:not(.pt-intro):not(.pt-intro-out) .hx-bot p,
+html.vt-arrive:not(.pt-intro):not(.pt-intro-out) .hx-in { animation: none; opacity: 1; }
+
+/* the bottom captions and the scroll cue of the Home hero were still fading in after the wipe: show them at once too */
+html.vt-arrive:not(.pt-intro):not(.pt-intro-out) .hx-bot .hx-t,
+html.vt-arrive:not(.pt-intro):not(.pt-intro-out) .hx-scroll { animation: none; opacity: 1; }
+html.pt-intro .hx-bot .hx-t { animation-delay: 1.35s !important; }
+html.pt-intro .hx-scroll { animation-delay: 1.6s !important; }
+
+/* Hold the wipe (old page stays frozen) until fonts are ready and the new page has laid out and drawn once,
+   so nothing pops in or changes while the new page is being uncovered. Capped at 900 ms by the head script. */
+html.vt-wait::view-transition-new(root){animation-play-state:paused}
+
+/* Home <-> Beyond pages: shared title morph (see js/transition.js) */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(bt) { animation-duration: .95s; animation-timing-function: cubic-bezier(.65, 0, .2, 1); }
+  ::view-transition-old(bt), ::view-transition-new(bt) { animation-duration: .95s; animation-timing-function: cubic-bezier(.65, 0, .2, 1); }
+}
+html.vt-wait::view-transition-group(bt), html.vt-wait::view-transition-old(bt), html.vt-wait::view-transition-new(bt) { animation-play-state: paused; }
+
+/* file:// fallback (cross-document view transitions need http). Same soft diagonal wipe, done with a curtain:
+   it sweeps over the old page, and the next page opens already covered and sweeps away once fonts/layout are ready.
+   The menu bar stays above the curtain, so it never moves. See js/transition.js. */
+@property --fb { syntax: "<percentage>"; inherits: false; initial-value: -45%; }
+@keyframes fbWipe { from { --fb: -45%; } to { --fb: 100%; } }
+html.fb-out::before, html.fb-cover::before {
+  content: ""; position: fixed; inset: 0; z-index: 2147483000; background: #010002; pointer-events: none;
+}
+html.fb-out::before {
+  -webkit-mask-image: linear-gradient(to top right, #000 var(--fb), transparent calc(var(--fb) + 45%));
+  mask-image: linear-gradient(to top right, #000 var(--fb), transparent calc(var(--fb) + 45%));
+  animation: fbWipe .55s cubic-bezier(.5, 0, .2, 1) both;
+}
+html.fb-cover.fb-reveal::before {
+  -webkit-mask-image: linear-gradient(to top right, transparent var(--fb), #000 calc(var(--fb) + 45%));
+  mask-image: linear-gradient(to top right, transparent var(--fb), #000 calc(var(--fb) + 45%));
+  animation: fbWipe .8s cubic-bezier(.5, 0, .2, 1) both;
+}
+html.fb .framer-12v22xx-container { z-index: 2147483100 !important; }
+
+/* Menu label roll: driven by the real :hover (and keyboard focus) with the compositor-friendly `translate`,
+   so it can never get stuck after a view transition. Same look as the template: label rolls up, next label rises. */
+[data-framer-name="Nav Links"] a.nav-fill [data-framer-name="Label"] { top: 50% !important; translate: 0 0; transition: translate .55s cubic-bezier(.22, 1, .36, 1) !important; will-change: translate; }
+[data-framer-name="Nav Links"] a.nav-fill [data-framer-name="Next Label"] { top: 150% !important; translate: 0 0; transition: translate .55s cubic-bezier(.22, 1, .36, 1) !important; will-change: translate; }
+[data-framer-name="Nav Links"] a.nav-fill:hover [data-framer-name="Label"],
+[data-framer-name="Nav Links"] a.nav-fill:hover [data-framer-name="Next Label"],
+[data-framer-name="Nav Links"] a.nav-fill:focus-visible [data-framer-name="Label"],
+[data-framer-name="Nav Links"] a.nav-fill:focus-visible [data-framer-name="Next Label"] { translate: 0 -64px; }
